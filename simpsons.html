@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SQL analysis of Simpsons scripts.">
+  <meta name="theme-color" content="#151618">
+  <title>Simpsons Project | Thomas Connell</title>
+  <link rel="stylesheet" href="styles.css?v=20261020-2">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page">
+    <header class="header">
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="portfolio.html" aria-current="page">Portfolio</a>
+      </nav>
+    </header>
+    <main id="main" class="portfolio">
+      <p style="margin: 0 0 20px;"><a href="portfolio.html" style="text-decoration: underline;">Back to Portfolio</a></p>
+      <article class="sql-project" aria-labelledby="simpsons-title">
+        <h1 id="simpsons-title">Simpsons Project</h1>
+        <p>SQL analysis of scripts from 564 episodes across seasons 1–26. <a href="https://github.com/Walendziak1912/Simpson-DataSets" style="text-decoration: underline;">Dataset source</a>.</p>
+        <section class="query-example">
+          <h3>Homer's D'oh! counter</h3>
+          <figure>
+            <a class="query-image" href="assets/simpsons-doh-total.png" target="_blank" rel="noopener" aria-label="Open Homer's D'oh! counter SQL and results at full size">
+              <img src="assets/simpsons-doh-total.png" alt="Homer's D'oh! counter. SELECT SUM(s.doh_count) AS Total_Doh
+FROM script_lines s
+JOIN characters c ON s.character_id = c.id
+WHERE c.name = 'Homer Simpson'; Results: 420." loading="lazy">
+            </a>
+            <figcaption><p>I wanted to find how many times Homer says D'oh! I counted D'oh, Doh and annoyed grunt in the scripts and used JOIN to match the lines to Homer. The result was 420 matches, including script directions.</p></figcaption>
+          </figure>
+        </section>
+        <section class="query-example">
+          <h3>D'oh! by season</h3>
+          <figure>
+            <a class="query-image" href="assets/simpsons-doh-season.png" target="_blank" rel="noopener" aria-label="Open D'oh! by season SQL and results at full size">
+              <img src="assets/simpsons-doh-season.png" alt="D'oh! by season. SELECT e.season, SUM(s.doh_count) AS Total_Doh
+FROM script_lines s
+JOIN characters c ON s.character_id = c.id
+JOIN episodes e ON s.episode_id = e.id
+WHERE c.name = 'Homer Simpson'
+GROUP BY e.season
+ORDER BY Total_Doh DESC, e.season; Results: 2, 46; 3, 43; 4, 35; 5, 27; 26, 27; 14, 25; 6, 22; 7, 19; 9, 19; 19, 17; 8, 14; 10, 14; 23, 14; 20, 13; 11, 12; 1, 11; 25, 11; 12, 8; 24, 8; 22, 7; 17, 6; 21, 6; 13, 5; 18, 5; 16, 4; 15, 2." loading="lazy">
+            </a>
+            <figcaption><p>I joined the script lines to the episodes and grouped the results by season. I sorted the counts from highest to lowest. Season 2 had the most matches with 46.</p></figcaption>
+          </figure>
+        </section>
+        <section class="query-example">
+          <h3>Most talkative characters</h3>
+          <figure>
+            <a class="query-image" href="assets/simpsons-characters.png" target="_blank" rel="noopener" aria-label="Open Most talkative characters SQL and results at full size">
+              <img src="assets/simpsons-characters.png" alt="Most talkative characters. SELECT c.name, COUNT(*) AS Spoken_Lines
+FROM script_lines s
+JOIN characters c ON s.character_id = c.id
+WHERE s.speaking_line = 1
+GROUP BY c.id, c.name
+ORDER BY Spoken_Lines DESC, c.name
+LIMIT 10; Results: Homer Simpson, 28166; Marge Simpson, 13289; Bart Simpson, 13200; Lisa Simpson, 10893; C. Montgomery Burns, 3121; Moe Szyslak, 2809; Seymour Skinner, 2390; Ned Flanders, 2057; Grampa Simpson, 1875; Milhouse Van Houten, 1798." loading="lazy">
+            </a>
+            <figcaption><p>I counted the spoken lines for each character, sorted them from highest to lowest and used LIMIT to show the top 10. Homer had the most lines, followed by Marge and Bart.</p></figcaption>
+          </figure>
+        </section>
+      </article>
+    </main>
+    <footer>© 2026</footer>
+  </div>
+</body>
+</html>
