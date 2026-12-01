@@ -50,8 +50,8 @@
         <section class="query-example">
           <h3>Homer's D'oh! counter</h3>
           <figure>
-            <a class="query-image" href="assets/simpsons-doh-total.svg" target="_blank" rel="noopener" aria-label="Open Homer's D'oh! counter SQL and results at full size">
-              <img src="assets/simpsons-doh-total.svg" alt="Homer's D'oh! counter. SELECT SUM(s.doh_count) AS Total_Doh
+            <a class="query-image" href="assets/simpsons-doh-total.png" target="_blank" rel="noopener" aria-label="Open Homer's D'oh! counter SQL and results at full size">
+              <img src="assets/simpsons-doh-total.png" alt="Homer's D'oh! counter. SELECT SUM(s.doh_count) AS Total_Doh
 FROM script_lines s
 JOIN characters c ON s.character_id = c.id
 WHERE c.name = 'Homer Simpson'; Results: 420." loading="lazy">
@@ -62,8 +62,8 @@ WHERE c.name = 'Homer Simpson'; Results: 420." loading="lazy">
         <section class="query-example">
           <h3>D'oh! by season</h3>
           <figure>
-            <a class="query-image" href="assets/simpsons-doh-season.svg" target="_blank" rel="noopener" aria-label="Open D'oh! by season SQL and results at full size">
-              <img src="assets/simpsons-doh-season.svg" alt="D'oh! by season. SELECT e.season, SUM(s.doh_count) AS Total_Doh
+            <a class="query-image" href="assets/simpsons-doh-season.png" target="_blank" rel="noopener" aria-label="Open D'oh! by season SQL and results at full size">
+              <img src="assets/simpsons-doh-season.png" alt="D'oh! by season. SELECT e.season, SUM(s.doh_count) AS Total_Doh
 FROM script_lines s
 JOIN characters c ON s.character_id = c.id
 JOIN episodes e ON s.episode_id = e.id
@@ -77,8 +77,8 @@ ORDER BY Total_Doh DESC, e.season; Results: 2, 46; 3, 43; 4, 35; 5, 27; 26, 27; 
         <section class="query-example">
           <h3>Most talkative characters</h3>
           <figure>
-            <a class="query-image" href="assets/simpsons-characters.svg" target="_blank" rel="noopener" aria-label="Open Most talkative characters SQL and results at full size">
-              <img src="assets/simpsons-characters.svg" alt="Most talkative characters. SELECT c.name, COUNT(*) AS Spoken_Lines
+            <a class="query-image" href="assets/simpsons-characters.png" target="_blank" rel="noopener" aria-label="Open Most talkative characters SQL and results at full size">
+              <img src="assets/simpsons-characters.png" alt="Most talkative characters. SELECT c.name, COUNT(*) AS Spoken_Lines
 FROM script_lines s
 JOIN characters c ON s.character_id = c.id
 WHERE s.speaking_line = 1
