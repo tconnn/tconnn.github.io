@@ -196,7 +196,8 @@ footer {
 }
 
 /* Resume preview and download */
-.resume-section {
+.resume-section,
+.contact-section {
   grid-column: 1 / -1;
   padding-top: 28px;
   border-top: 1px solid #303236;
@@ -217,4 +218,9 @@ footer {
 }
 .resume-preview {
   max-width: 760px;
+}
+
+.contact-section a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
