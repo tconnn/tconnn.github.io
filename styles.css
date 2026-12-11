@@ -194,3 +194,27 @@ footer {
   color: #c8cbd0;
   line-height: 1.8;
 }
+
+/* Resume preview and download */
+.resume-section {
+  grid-column: 1 / -1;
+  padding-top: 28px;
+  border-top: 1px solid #303236;
+  scroll-margin-top: 24px;
+}
+.resume-actions {
+  margin: 0 0 18px;
+}
+.resume-download {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid #797d86;
+  border-radius: 4px;
+  color: #f0f0f0;
+}
+.resume-download:hover {
+  background: #292c30;
+}
+.resume-preview {
+  max-width: 760px;
+}
